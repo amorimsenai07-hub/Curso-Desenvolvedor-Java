@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <!-- Configurações básicas do documento -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RIVZO - Aluguel de Patinetes</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Menu principal -->
+  <header class="cabecalho">
+    <div class="container cabecalho-conteudo">
+      <a class="logo" href="#inicio">RIVZO</a>
+      <nav class="menu" id="menu">
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#regras">Regras</a>
+        <a href="#patinetes">Patinetes</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <a class="botao botao-pequeno" href="#contato">Baixar aplicativo</a>
+      <button class="botao-menu" id="botaoMenu" aria-label="Abrir menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Apresentação principal do serviço -->
+    <section class="hero" id="inicio">
+      <div class="container hero-conteudo">
+        <div class="hero-texto">
+          <p class="etiqueta">ALUGUEL DE PATINETES ELÉTRICOS</p>
+          <h1>Alugue.<br>Explore.<br><span>Aproveite.</span></h1>
+          <p>Encontre um patinete perto de você, escaneie o QR Code e comece sua viagem em poucos minutos.</p>
+          <div class="botoes">
+            <a class="botao botao-verde" href="#como-funciona">Como funciona</a>
+            <a class="botao botao-contorno" href="#contato">Alugar agora</a>
+          </div>
+        </div>
+
+        <!-- Ilustração simples de um patinete feita com CSS -->
+        <div class="hero-ilustracao" aria-label="Ilustração de um patinete elétrico">
+          <div class="circulo-fundo"></div>
+          <div class="predio predio-1"></div>
+          <div class="predio predio-2"></div>
+          <div class="predio predio-3"></div>
+          <div class="patinete-grande">
+            <div class="roda-patinete roda-1"></div>
+            <div class="roda-patinete roda-2"></div>
+            <div class="base-patinete"></div>
+            <div class="haste-patinete"></div>
+            <div class="guidon-patinete"></div>
+            <div class="luz-patinete"></div>
+          </div>
+          <span class="texto-ilustracao">RIVZO<br>RIDE</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Indicadores rápidos do serviço -->
+    <section class="numeros">
+      <div class="container numeros-grid">
+        <div><strong>+500</strong><span>patinetes na cidade</span></div>
+        <div><strong>08</strong><span>cidades atendidas</span></div>
+        <div><strong>24h</strong><span>serviço disponível</span></div>
+        <div><strong>4.9/5</strong><span>avaliação dos usuários</span></div>
+      </div>
+    </section>
+
+    <!-- Passo a passo para alugar -->
+    <section class="secao" id="como-funciona">
+      <div class="container">
+        <div class="titulo-secao">
+          <p class="etiqueta">01 / COMO FUNCIONA</p>
+          <h2>Comece sua viagem em quatro passos.</h2>
+          <p>Você não precisa comprar um patinete. Basta usar o aplicativo quando precisar.</p>
+        </div>
+        <div class="passos-grid">
+          <div class="passo"><span>1</span><h3>Baixe o aplicativo</h3><p>Crie sua conta usando seu número de telefone.</p></div>
+          <div class="passo"><span>2</span><h3>Adicione o pagamento</h3><p>Cadastre um cartão ou coloque créditos na carteira.</p></div>
+          <div class="passo"><span>3</span><h3>Escaneie o QR Code</h3><p>Encontre um patinete no mapa e faça a leitura do código.</p></div>
+          <div class="passo"><span>4</span><h3>Comece a viagem</h3><p>Ao chegar, estacione em um local permitido e encerre a corrida.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Informações sobre a frota disponível -->
+    <section class="secao frota" id="patinetes">
+      <div class="container frota-grid">
+        <div class="frota-ilustracao"><div class="patinete-frota"></div><span>FROTA<br>RIVZO</span></div>
+        <div class="frota-texto">
+          <p class="etiqueta">02 / NOSSA FROTA</p>
+          <h2>Patinetes prontos para o seu ritmo.</h2>
+          <p>Os patinetes RIVZO são revisados frequentemente e possuem bateria para trajetos urbanos.</p>
+          <div class="caracteristicas">
+            <div><strong>25 km/h</strong><span>velocidade máxima</span></div>
+            <div><strong>35 km</strong><span>autonomia média</span></div>
+            <div><strong>GPS</strong><span>localização pelo app</span></div>
+            <div><strong>LED</strong><span>iluminação noturna</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Regras de uso e segurança -->
+    <section class="secao regras" id="regras">
+      <div class="container regras-grid">
+        <div><p class="etiqueta">03 / REGRAS DE USO</p><h2>Segurança vem primeiro.</h2><p>Respeite as regras para que todos possam usar a cidade de forma segura.</p></div>
+        <div class="regras-lista">
+          <div><strong>01</strong><p>Use capacete e mantenha as duas mãos no guidão.</p></div>
+          <div><strong>02</strong><p>Respeite pedestres, ciclovias e os limites de velocidade.</p></div>
+          <div><strong>03</strong><p>Não transporte outra pessoa no mesmo patinete.</p></div>
+          <div><strong>04</strong><p>Estacione sem bloquear calçadas, rampas ou entradas.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Preços objetivos para o aluguel -->
+    <section class="secao precos">
+      <div class="container">
+        <div class="titulo-secao centralizado"><p class="etiqueta">04 / PREÇOS</p><h2>Escolha como usar.</h2></div>
+        <div class="precos-grid">
+          <article class="preco-card"><h3>Uso avulso</h3><strong>R$ 1,00 <small>para desbloquear</small></strong><p>+ R$ 0,60 por minuto durante a viagem.</p><a class="botao botao-escuro" href="#contato">Começar viagem</a></article>
+          <article class="preco-card preco-destaque"><p class="selo">PARA USO FREQUENTE</p><h3>Passe mensal</h3><strong>R$ 149 <small>por mês</small></strong><p>Desbloqueios grátis e desconto no valor por minuto.</p><a class="botao botao-claro" href="#contato">Conhecer passe</a></article>
+          <article class="preco-card"><h3>Empresa</h3><strong>Personalizado</strong><p>Planos para equipes, eventos e deslocamentos corporativos.</p><a class="botao botao-escuro" href="#contato">Falar com a equipe</a></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formulário de contato -->
+    <section class="secao contato" id="contato">
+      <div class="container contato-caixa">
+        <div><p class="etiqueta">05 / PRONTO PARA ANDAR?</p><h2>Baixe o app e encontre seu patinete.</h2><p>Deixe seu e-mail para receber o link do aplicativo e as novidades da RIVZO.</p></div>
+        <form id="formulario"><label for="email">Seu melhor e-mail</label><div class="campo-formulario"><input id="email" type="email" placeholder="voce@email.com" required><button type="submit">Enviar</button></div><p id="mensagem"></p></form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="rodape"><div class="container rodape-conteudo"><a class="logo" href="#inicio">RIVZO</a><p>Aluguel de patinetes para uma cidade mais prática.</p><p>© 2026 RIVZO</p></div></footer>
+
+  <!-- Arquivo com as interações do menu e do formulário -->
+  <script src="script.js"></script>
+</body>
+</html>
