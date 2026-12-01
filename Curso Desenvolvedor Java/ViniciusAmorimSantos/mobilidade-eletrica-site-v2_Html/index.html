@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<!-- Declara que o documento usa HTML5 e define o idioma como Português do Brasil -->
+<html lang="pt-BR">
+<head>
+  <!-- Define a codificação de caracteres (acentos/cedilha) e o título da aba -->
+  <meta charset="UTF-8">
+  <title>Mobilidade Elétrica</title>
+  <!-- Define o favicon (ícone exibido na aba do navegador ao lado do título) -->
+  <link rel="icon" href="favicon.png" type="image/png">
+</head>
+
+<!-- Define cor de fundo verde-claro (#E8F5E9), texto escuro (#1B3A2B) e cores dos links -->
+<body bgcolor="#E8F5E9" text="#1B3A2B" link="#0B5E38" vlink="#1E6B47" alink="#00A859">
+
+  <!-- Tabela principal centralizada que organiza o layout e as cores sem usar CSS -->
+  <table width="800" align="center" cellpadding="14" cellspacing="0" border="1" bordercolor="#81C784" bgcolor="#FFFFFF">
+
+    <!-- Cabeçalho do site com fundo verde-escuro (#134E35) e texto branco -->
+    <tr bgcolor="#134E35">
+      <td align="center">
+        <h1><font color="#FFFFFF">MOBILIDADE ELÉTRICA</font></h1>
+        <font color="#A5D6A7">História, Tipos de Veículos e Glossário</font>
+      </td>
+    </tr>
+
+    <!-- Menu de navegação com links internos (#âncoras) que rolam até cada seção -->
+    <tr bgcolor="#C8E6C9">
+      <td align="center">
+        <b><a href="#historia">1. História</a> | <a href="#tipos">2. Tipos</a> | <a href="#glossario">3. Glossário</a></b>
+      </td>
+    </tr>
+
+    <!-- Banner principal exibido com a tag <img> -->
+    <tr bgcolor="#F1F8E9">
+      <td align="center">
+        <img src="banner-mobilidade-eletrica.jpg" alt="Evolução da mobilidade elétrica" width="760">
+      </td>
+    </tr>
+
+    <!-- Célula principal onde fica todo o conteúdo textual e as listas -->
+    <tr>
+      <td>
+        <!-- Parágrafo (<p>) com destaque em negrito (<b>) e linha divisória (<hr>) -->
+        <p>A <b>mobilidade elétrica</b> reúne meios de transporte movidos por motores elétricos, oferecendo alta eficiência e zero emissão local de poluentes.</p>
+        <hr color="#81C784">
+
+        <!-- SEÇÃO 1: LISTA ORDENADA (<ol>) para mostrar a linha do tempo numerada -->
+        <h2 id="historia"><font color="#134E35">1. História (Lista Ordenada)</font></h2>
+        <img src="carro-eletrico-antigo.jpg" alt="Carro elétrico antigo" width="240" align="right">
+        <ol type="1"> <!-- <ol> cria lista numerada; cada item usa <li> -->
+          <li><b>1830:</b> Primeiras carruagens elétricas experimentais com baterias não recarregáveis.</li>
+          <li><b>1859:</b> Invenção da bateria recarregável de chumbo-ácido por Gaston Planté.</li>
+          <li><b>1899:</b> O carro elétrico <i>La Jamais Contente</i> ultrapassa os 100 km/h.</li>
+          <li><b>1900–1915:</b> Auge dos carros elétricos urbanos pelo silêncio e facilidade de uso.</li>
+          <li><b>1996–Hoje:</b> Retomada moderna impulsionada pelas baterias de íons de lítio.</li>
+        </ol>
+        <br clear="all"> <!-- Quebra o alinhamento à direita (align="right") da imagem -->
+        <hr color="#81C784">
+
+        <!-- SEÇÃO 2: LISTA NÃO ORDENADA (<ul>) com marcadores e sublista aninhada -->
+        <h2 id="tipos"><font color="#134E35">2. Tipos de Veículos (Lista Não Ordenada)</font></h2>
+        <ul type="square"> <!-- <ul> cria lista com marcadores quadrados -->
+          <li><b>BEV (100% Elétrico):</b> Movido apenas por bateria recarregável na tomada.</li>
+          <li><b>HEV (Híbrido):</b> Combina motor a combustão e elétrico, recarregado na frenagem.</li>
+          <li><b>PHEV (Híbrido Plug-in):</b> Híbrido com bateria maior que pode ser ligada na tomada.</li>
+          <li><b>Outros Modais Elétricos:</b>
+            <ul type="circle"> <!-- Sublista (lista dentro de outra) com marcador circular -->
+              <li>Bicicletas e patinetes elétricos (micromobilidade).</li>
+              <li>Ônibus elétricos, trens e metrôs (transporte coletivo).</li>
+            </ul>
+          </li>
+        </ul>
+        <center><img src="tipos-veiculos-eletricos.jpg" alt="Tipos de veículos elétricos" width="460"></center>
+        <hr color="#81C784">
+
+        <!-- SEÇÃO 3: LISTA DE DEFINIÇÃO (<dl>) para termos técnicos e significados -->
+        <h2 id="glossario"><font color="#134E35">3. Glossário Técnico (Lista de Definição)</font></h2>
+        <dl> <!-- <dl> abre a lista; <dt> é o termo e <dd> é a definição -->
+          <dt><b>kWh (Quilowatt-hora):</b></dt>
+          <dd>Mede a capacidade de energia armazenada na bateria do veículo.</dd>
+          <dt><b>Frenagem Regenerativa:</b></dt>
+          <dd>Converte a energia das freadas em eletricidade para recarregar a bateria.</dd>
+          <dt><b>Eletroposto:</b></dt>
+          <dd>Estação de recarga elétrica que opera em corrente alternada (AC) ou contínua (DC).</dd>
+        </dl>
+      </td>
+    </tr>
+
+    <!-- Rodapé final da página -->
+    <tr bgcolor="#134E35">
+      <td align="center"><font color="#E8F5E9" size="2">Portal Mobilidade Elétrica &bull; HTML Puro</font></td>
+    </tr>
+  </table>
+
+</body>
+</html>

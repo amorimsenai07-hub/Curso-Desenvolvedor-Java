@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BSB JET — Patinetes elétricos em Brasília</title>
+  <meta name="description" content="Alugue patinetes elétricos em Brasília: escaneie o QR Code, ande pelo Plano Piloto e estacione. Primeira viagem com desbloqueio grátis.">
+  <meta name="theme-color" content="#0a1633">
+
+  <!-- Pré-visualização ao compartilhar o link (WhatsApp, LinkedIn, etc.) -->
+  <meta property="og:title" content="BSB JET — Brasília fica mais perto">
+  <meta property="og:description" content="Aluguel de patinetes elétricos no Plano Piloto e Lago Sul. Baixe o app e desbloqueie com QR Code.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+
+  <!-- Favicon em SVG embutido -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23ffb81c'/%3E%3Cpath d='M18.5 4 7 18h7.2L12.6 28 25 12.8h-7.4z' fill='%230a1633'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Marca o HTML como "com JavaScript": o CSS só esconde elementos para animar se isso existir -->
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+  <!-- ===== Ícones: "sprite" SVG. Cada <symbol> é usado com <use href="#nome"> ===== -->
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- Logo BSB JET: raio (energia elétrica) sobre amarelo-ipê -->
+      <symbol id="i-logo" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M18.5 4 7 18h7.2L12.6 28 25 12.8h-7.4z" fill="#0a1633"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+      <symbol id="i-sunset" viewBox="0 0 24 24"><path d="M3 18h18M6.5 18a5.5 5.5 0 0 1 11 0M12 6v3M4.9 10.9l1.4 1.4M19.1 10.9l-1.4 1.4"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M12 18h.01"/></symbol>
+      <symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></symbol>
+      <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21h3M21 17v4"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+      <symbol id="i-locate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- ===== Barra de aviso ===== -->
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <span><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg> Primeira viagem com desbloqueio grátis</span>
+      <span class="topbar__right">Plano Piloto · Lago Sul · Atendimento 24h</span>
+    </div>
+  </div>
+
+  <!-- ===== Cabeçalho / navegação ===== -->
+  <header class="site-header">
+    <nav class="container nav" aria-label="Principal">
+      <a class="brand" href="#inicio" aria-label="BSB JET — início">
+        <svg class="brand__mark" aria-hidden="true"><use href="#i-logo"/></svg> BSB <b>JET</b>
+      </a>
+
+      <button class="nav__toggle" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuLista" aria-label="Abrir menu">
+        <svg class="icon icon--lg" aria-hidden="true"><use href="#i-menu"/></svg>
+      </button>
+
+      <ul class="nav__list" id="menuLista">
+        <li><a href="#como-funciona">Como funciona</a></li>
+        <li><a href="#brasilia">Brasília</a></li>
+        <li><a href="#encontre">Estações</a></li>
+        <li><a href="#precos">Preços</a></li>
+        <li><a href="#seguranca">Segurança</a></li>
+        <li><a href="#duvidas">Dúvidas</a></li>
+        <li class="nav__cta"><a class="btn btn--accent" href="#baixar">Baixar o app <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- ===== 1. HERO: cena animada de Brasília (desenhada em <canvas> pelo fundos.js) ===== -->
+    <section class="hero" id="inicio" data-periodo="noite">
+      <canvas class="hero__canvas" id="cenaHero" aria-hidden="true"></canvas>
+      <div class="hero__shade" aria-hidden="true"></div>
+
+      <div class="container hero__content">
+        <div class="hero__copy">
+          <p class="eyebrow"><span aria-hidden="true"></span> Patinetes elétricos em Brasília</p>
+          <h1>Brasília fica <em>mais perto.</em></h1>
+          <p class="hero__lead">Pegue um patinete BSB JET no Plano Piloto, escaneie o QR Code e atravesse a capital em poucos minutos.</p>
+          <div class="hero__actions">
+            <a class="btn btn--accent btn--lg" href="#baixar">Baixar o app <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+            <button class="btn btn--ghost btn--lg" type="button" data-abrir="modalComoAlugar">Ver como funciona <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></button>
+          </div>
+          <p class="hero__proof">
+            <span class="avatars" aria-hidden="true"><i><svg class="icon"><use href="#i-user"/></svg></i><i><svg class="icon"><use href="#i-user"/></svg></i><i><svg class="icon"><use href="#i-user"/></svg></i></span>
+            +12 mil brasilienses já se moveram com a BSB JET
+          </p>
+        </div>
+
+        <aside class="live-card" aria-label="Disponibilidade agora">
+          <p class="live-card__label"><span class="live-dot" aria-hidden="true"></span> Ao vivo agora</p>
+          <strong class="live-card__number">248</strong>
+          <span class="live-card__text">patinetes disponíveis no Plano Piloto e Lago Sul</span>
+          <a href="#encontre">Ver no mapa <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </aside>
+      </div>
+      <div class="periodo" role="group" aria-label="Período do dia da animação" data-cena="cenaHero">
+        <button type="button" data-periodo="dia" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg> Dia</button>
+        <button type="button" data-periodo="noite" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-sunset"/></svg> Entardecer</button>
+      </div>
+      <p class="hero__hint" aria-hidden="true"><span class="so-mouse">Mova o mouse · clique para acelerar</span><span class="so-toque">Toque para acelerar</span></p>
+    </section>
+
+    <!-- ===== 2. INDICADORES ===== -->
+    <section class="stats" aria-label="BSB JET em números">
+      <dl class="container stats__grid">
+        <div><dt>estações no DF</dt><dd data-contar="60" data-prefixo="+">+60</dd></div>
+        <div><dt>patinetes na rua</dt><dd data-contar="500" data-prefixo="+">+500</dd></div>
+        <div><dt>disponibilidade</dt><dd>24h</dd></div>
+        <div><dt>nota dos usuários</dt><dd>4.9 <svg class="icon icon--sm" aria-label="estrelas"><use href="#i-star"/></svg></dd></div>
+      </dl>
+    </section>
+
+    <div class="tile-strip" aria-hidden="true"></div>
+
+    <!-- ===== 3. COMO FUNCIONA ===== -->
+    <section class="section section--white" id="como-funciona">
+      <div class="container">
+        <header class="section__head">
+          <div>
+            <p class="eyebrow"><span aria-hidden="true"></span> 01 / Como funciona</p>
+            <h2>Do app para o Eixo <em>em quatro passos.</em></h2>
+          </div>
+          <p class="muted">Sem balcão, sem fila e sem burocracia. Tudo acontece pelo aplicativo BSB JET.</p>
+        </header>
+
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step__num">01</span>
+            <svg class="icon icon--xl" aria-hidden="true"><use href="#i-phone"/></svg>
+            <h3>Baixe o app</h3>
+            <p>Escaneie o QR Code ou procure BSB JET na sua loja de aplicativos.</p>
+            <a href="#baixar">Baixar agora <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">02</span>
+            <svg class="icon icon--xl" aria-hidden="true"><use href="#i-card"/></svg>
+            <h3>Adicione o pagamento</h3>
+            <p>Cadastre um cartão ou carregue sua carteira BSB JET.</p>
+            <a href="#precos">Ver preços <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </li>
+          <li class="step step--highlight reveal">
+            <span class="step__num">03</span>
+            <svg class="icon icon--xl" aria-hidden="true"><use href="#i-qr"/></svg>
+            <h3>Escaneie o QR Code</h3>
+            <p>Escolha um patinete no mapa e leia o código no guidão.</p>
+            <a href="#encontre">Encontrar agora <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">04</span>
+            <svg class="icon icon--xl" aria-hidden="true"><use href="#i-pin"/></svg>
+            <h3>Ande e estacione</h3>
+            <p>Chegue ao seu destino e finalize em uma área permitida.</p>
+            <a href="#seguranca">Ver regras <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== 3b. GALERIA: PAISAGENS DE BRASÍLIA (SVGs gerados por tools/gerar-paisagens.py) ===== -->
+    <section class="section section--ink" id="brasilia">
+      <div class="container">
+        <header class="section__head">
+          <div>
+            <p class="eyebrow"><span aria-hidden="true"></span> Brasília de ponta a ponta</p>
+            <h2>A capital mais bonita <em>sobre duas rodas.</em></h2>
+          </div>
+          <p class="muted">Do Congresso à Ponte JK, do Eixo Monumental aos ipês do Lago: roteiros que só o Planalto Central oferece.</p>
+        </header>
+
+        <div class="vistas">
+          <figure class="vista reveal"><img src="assets/paisagens/congresso.svg" alt="Congresso Nacional ao entardecer, refletido no espelho d'água" loading="lazy" width="800" height="1000">
+            <figcaption><span class="vista__tag">Esplanada</span><strong>Congresso Nacional</strong><small>Estação Esplanada · 19 patinetes</small></figcaption></figure>
+          <figure class="vista reveal"><img src="assets/paisagens/catedral.svg" alt="Catedral Metropolitana de Brasília na hora azul" loading="lazy" width="800" height="1000">
+            <figcaption><span class="vista__tag">Eixo Monumental</span><strong>Catedral Metropolitana</strong><small>Estação Rodoviária · 14 patinetes</small></figcaption></figure>
+          <figure class="vista reveal"><img src="assets/paisagens/ponte-jk.svg" alt="Ponte JK sobre o Lago Paranoá em um dia de sol" loading="lazy" width="800" height="1000">
+            <figcaption><span class="vista__tag">Lago Paranoá</span><strong>Ponte JK</strong><small>Estação Ponte JK · 4 patinetes</small></figcaption></figure>
+          <figure class="vista reveal"><img src="assets/paisagens/alvorada.svg" alt="Palácio da Alvorada e suas colunas curvas ao entardecer" loading="lazy" width="800" height="1000">
+            <figcaption><span class="vista__tag">Orla do Lago</span><strong>Palácio da Alvorada</strong><small>Roteiro cênico pela orla</small></figcaption></figure>
+          <figure class="vista reveal"><img src="assets/paisagens/torre-tv.svg" alt="Torre de TV ao fim do Eixo Monumental, ao pôr do sol" loading="lazy" width="800" height="1000">
+            <figcaption><span class="vista__tag">Eixo Monumental</span><strong>Torre de TV</strong><small>Estação Torre de TV · 9 patinetes</small></figcaption></figure>
+          <figure class="vista reveal"><img src="assets/paisagens/ipes-lago.svg" alt="Ipês amarelos floridos às margens do Lago Paranoá" loading="lazy" width="800" height="1000">
+            <figcaption><span class="vista__tag">Lago Sul</span><strong>Ipês no Pontão</strong><small>Estação Pontão · 6 patinetes</small></figcaption></figure>
+        </div>
+        <p class="vistas__foot">Ilustrações originais da BSB JET. Disponibilidade das estações é exemplo de demonstração.</p>
+      </div>
+    </section>
+
+    <!-- ===== 4. MAPA DE BRASÍLIA (lista e pins são gerados pelo script.js) ===== -->
+    <section class="section section--paper stations" id="encontre">
+      <div class="container stations__grid">
+        <div class="stations__side">
+          <p class="eyebrow"><span aria-hidden="true"></span> 02 / Estações em Brasília</p>
+          <h2>Onde você <em>vai hoje?</em></h2>
+          <p class="muted">Busque um local (Asa Sul, Esplanada, Lago Sul…) ou use sua localização para ver as estações mais próximas.</p>
+
+          <form class="search" role="search" onsubmit="return false">
+            <label class="sr-only" for="busca">Buscar estação por bairro ou nome</label>
+            <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+            <input id="busca" type="search" placeholder="Buscar: Asa Sul, Esplanada, Lago Sul…" autocomplete="off">
+            <button type="button" id="btnLocalizacao" title="Usar minha localização" aria-label="Usar minha localização">
+              <svg class="icon" aria-hidden="true"><use href="#i-locate"/></svg>
+            </button>
+          </form>
+          <p class="search__status" id="status" role="status" aria-live="polite"></p>
+
+          <ul class="station-list" id="listaEstacoes" aria-label="Estações próximas"></ul>
+        </div>
+
+        <div class="map" id="mapa">
+          <div class="map__bar">
+            <span><i class="live-dot" aria-hidden="true"></i> Atualizado agora</span>
+            <span>Plano Piloto · Lago Sul</span>
+          </div>
+
+          <!-- Mapa ilustrado de Brasília em SVG: Eixo Monumental, Eixão, Lago Paranoá e Ponte JK -->
+          <svg class="map__art" viewBox="0 0 800 500" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <pattern id="quadras" width="30" height="26" patternUnits="userSpaceOnUse"><rect x="3" y="3" width="24" height="20" rx="3" fill="#efeadc"/></pattern>
+            </defs>
+            <rect width="800" height="500" fill="#e4dfd0"/>
+            <!-- Superquadras (Asa Norte e Asa Sul) -->
+            <polygon points="345,95 300,60 390,15 470,20 440,100 400,135" fill="url(#quadras)"/>
+            <polygon points="380,150 330,200 270,260 235,330 215,420 300,430 360,330 410,215" fill="url(#quadras)"/>
+            <!-- Parque da Cidade -->
+            <rect x="195" y="150" width="95" height="85" rx="10" fill="#c5cc9c"/>
+            <!-- Lago Paranoá -->
+            <path d="M650,0 C600,30 560,80 545,135 C535,175 568,205 556,250 C546,290 500,320 492,352 C486,378 500,400 470,430 C445,455 400,480 385,500 L800,500 L800,0 Z" fill="#a9cdf0" stroke="#86b3e3" stroke-width="3"/>
+            <!-- Ruas -->
+            <g fill="none" stroke="#fff" stroke-linecap="round">
+              <path d="M150 40 L560 195" stroke-width="14"/>                    <!-- Eixo Monumental -->
+              <path d="M470 0 Q 330 190 245 500" stroke-width="12"/>            <!-- Eixão -->
+              <path d="M560 320 Q690 390 800 440" stroke-width="9"/>            <!-- Ponte JK -->
+              <path d="M130 300 L380 262 M160 400 L330 340 M300 60 L440 110 M120 200 L230 160" stroke-width="5" stroke-opacity=".8"/>
+            </g>
+            <g font-family="Manrope,Arial,sans-serif" font-weight="700" text-anchor="middle">
+              <text x="690" y="200" font-size="15" font-style="italic" fill="#2f62b8">Lago Paranoá</text>
+              <text x="215" y="92" font-size="11" fill="#7a7565" transform="rotate(20.7 215 92)">EIXO MONUMENTAL</text>
+              <text x="262" y="395" font-size="11" fill="#7a7565">ASA SUL</text>
+              <text x="385" y="58" font-size="11" fill="#7a7565">ASA NORTE</text>
+              <text x="242" y="198" font-size="10" fill="#5f7a45">Parque da</text>
+              <text x="242" y="211" font-size="10" fill="#5f7a45">Cidade</text>
+              <text x="560" y="455" font-size="11" fill="#2f62b8">LAGO SUL</text>
+            </g>
+            <!-- Patinetes se movendo pelas vias (animação SVG nativa) -->
+            <g class="map__live" fill="#ffb81c" stroke="#0a1633" stroke-width="2">
+              <circle r="5"><animateMotion dur="16s" repeatCount="indefinite" path="M150 40 L560 195"/></circle>
+              <circle r="5"><animateMotion dur="21s" begin="-9s" repeatCount="indefinite" path="M560 195 L150 40"/></circle>
+              <circle r="5"><animateMotion dur="18s" begin="-4s" repeatCount="indefinite" path="M470 0 Q 330 190 245 500"/></circle>
+              <circle r="5"><animateMotion dur="24s" begin="-14s" repeatCount="indefinite" path="M245 500 Q 330 190 470 0"/></circle>
+              <circle r="5"><animateMotion dur="12s" begin="-3s" repeatCount="indefinite" path="M560 320 Q690 390 800 440"/></circle>
+              <circle r="5"><animateMotion dur="14s" begin="-8s" repeatCount="indefinite" path="M130 300 L380 262"/></circle>
+            </g>
+          </svg>
+
+          <div class="map__pins" id="pins"></div>
+          <div class="map__user" id="posicaoUsuario" title="Sua posição"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg></div>
+
+          <div class="map__legend">
+            <span><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg> Patinetes disponíveis</span>
+            <span class="map__legend-user"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg> Sua posição</span>
+          </div>
+          <span class="map__note">Mapa ilustrativo</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 5. HISTÓRIA: cena animada da Ponte JK ===== -->
+    <section class="section story">
+      <div class="container story__grid">
+        <figure class="photo photo--scene reveal">
+          <canvas id="cenaPonte" role="img" aria-label="Animação da Ponte JK à noite, com patinetes cruzando e ondas na água do Lago Paranoá"></canvas>
+          <div class="periodo" role="group" aria-label="Período do dia da animação" data-cena="cenaPonte">
+            <button type="button" data-periodo="dia" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg> Dia</button>
+            <button type="button" data-periodo="noite" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg> Noite</button>
+          </div>
+          <span class="photo__hint">Toque na água</span>
+          <figcaption class="photo__tag">Ponte JK · Lago Paranoá</figcaption>
+        </figure>
+
+        <div class="story__copy">
+          <p class="eyebrow"><span aria-hidden="true"></span> Liberdade em movimento</p>
+          <h2>Seu tempo é <em>seu caminho.</em></h2>
+          <p class="muted">Para ir ao trabalho na Esplanada, encontrar amigos no Pontão ou simplesmente pedalar até o pôr do sol no Parque da Cidade. Você escolhe quando começar e onde parar.</p>
+          <blockquote class="quote">
+            <p>“Troquei o carro pelo BSB JET no Eixo: chego mais rápido e vejo a cidade de outro jeito.”</p>
+            <footer>— Marina, usuária BSB JET (depoimento ilustrativo)</footer>
+          </blockquote>
+          <a class="text-link" href="#baixar">Quero experimentar <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 6. PREÇOS + SIMULADOR ===== -->
+    <section class="section section--paper" id="precos">
+      <div class="container">
+        <header class="section__head section__head--center">
+          <p class="eyebrow"><span aria-hidden="true"></span> 03 / Preços simples</p>
+          <h2>Você escolhe <em>como usar.</em></h2>
+          <p class="muted">Sem mensalidade obrigatória. Pague só pelo tempo que andar ou escolha um passe.</p>
+        </header>
+
+        <div class="prices">
+          <article class="price reveal">
+            <p class="price__label">Avulso</p>
+            <h3>Uma viagem</h3>
+            <p class="price__desc">Para resolver o caminho de hoje.</p>
+            <p class="price__value">R$ 1,00 <small>desbloqueio</small></p>
+            <p class="price__detail">+ R$ 0,60 por minuto</p>
+            <a class="btn btn--outline" href="#baixar">Começar viagem</a>
+          </article>
+
+          <article class="price price--featured reveal">
+            <span class="price__badge">Mais escolhido</span>
+            <p class="price__label">Passe BSB JET</p>
+            <h3>Para todo dia</h3>
+            <p class="price__desc">Para quem não abre mão de ir leve.</p>
+            <p class="price__value">R$ 149 <small>por mês</small></p>
+            <p class="price__detail">Desbloqueios grátis + desconto por minuto</p>
+            <a class="btn btn--dark" href="#baixar">Conhecer passe</a>
+          </article>
+
+          <article class="price reveal">
+            <p class="price__label">Empresas</p>
+            <h3>Para sua equipe</h3>
+            <p class="price__desc">Gestão simples para deslocamentos corporativos.</p>
+            <p class="price__value">Sob medida</p>
+            <p class="price__detail">Suporte, relatórios e vários usuários</p>
+            <a class="btn btn--outline" href="#baixar">Falar com a equipe</a>
+          </article>
+        </div>
+
+        <div class="calc reveal">
+          <div>
+            <h3>Quanto custa uma viagem?</h3>
+            <p class="muted">Arraste para simular o plano avulso.</p>
+          </div>
+          <div class="calc__control">
+            <label for="minutos">Duração: <b id="minutosTexto">15 min</b></label>
+            <input id="minutos" type="range" min="1" max="60" value="15">
+          </div>
+          <div class="calc__result" aria-live="polite">
+            <small>Total estimado</small>
+            <strong id="totalViagem">R$ 10,00</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 7. SEGURANÇA: velocímetro interativo ===== -->
+    <section class="section section--white safety" id="seguranca">
+      <div class="container safety__grid">
+        <div class="gauge reveal" id="gauge">
+          <span class="gauge__tag">Painel BSB JET</span>
+          <svg viewBox="0 0 300 225" role="img" aria-label="Velocímetro do patinete, limitado a 25 quilômetros por hora">
+            <path class="gauge__track" d="M30 160 A120 120 0 0 1 270 160" pathLength="100"/>
+            <path class="gauge__zone"  d="M30 160 A120 120 0 0 1 270 160" pathLength="100" stroke-dasharray="0 83.33 16.67"/>
+            <path class="gauge__fill" id="gaugeFill" d="M30 160 A120 120 0 0 1 270 160" pathLength="100" stroke-dasharray="0 100"/>
+            <g id="gaugeTicks"></g>
+            <line class="gauge__needle" id="gaugeNeedle" x1="150" y1="160" x2="150" y2="70" transform="rotate(-90 150 160)"/>
+            <circle class="gauge__hub" cx="150" cy="160" r="9"/>
+            <text class="gauge__num" id="gaugeNum" x="150" y="204">0</text>
+            <text class="gauge__unit" x="150" y="221">km/h</text>
+          </svg>
+          <p class="gauge__chip" id="gaugeChip" aria-live="polite">Velocidade livre</p>
+          <button class="gauge__btn" id="gaugeBtn" type="button">Segure para acelerar</button>
+        </div>
+
+        <div>
+          <p class="eyebrow"><span aria-hidden="true"></span> 04 / Segurança</p>
+          <h2>Andar bem é <em>andar seguro.</em></h2>
+          <p class="muted">Antes de sair, confira o patinete. Durante o trajeto, respeite a cidade e as pessoas ao seu redor. Teste ao lado: por mais que você acelere, o limitador do app segura em 25 km/h.</p>
+
+          <ul class="checks">
+            <li><svg class="icon icon--lg" aria-hidden="true"><use href="#i-check"/></svg><span><b>Use capacete</b><small>Ele protege em caso de queda.</small></span></li>
+            <li><svg class="icon icon--lg" aria-hidden="true"><use href="#i-check"/></svg><span><b>Respeite o limite</b><small>Na BSB JET, a velocidade máxima é 25 km/h.</small></span></li>
+            <li><svg class="icon icon--lg" aria-hidden="true"><use href="#i-check"/></svg><span><b>Estacione certo</b><small>Não bloqueie calçadas, rampas ou entradas.</small></span></li>
+          </ul>
+
+          <button class="btn btn--accent" type="button" data-abrir="modalRegras">Abrir checklist de segurança <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 8. FAQ (<details> nativo: abre/fecha sem JavaScript) ===== -->
+    <section class="section section--paper" id="duvidas">
+      <div class="container faq__grid">
+        <div>
+          <p class="eyebrow"><span aria-hidden="true"></span> 05 / Dúvidas</p>
+          <h2>Perguntas <em>frequentes.</em></h2>
+          <p class="muted">Ainda ficou alguma dúvida? Fale com nosso time pelo app.</p>
+        </div>
+
+        <div class="faq" id="faq">
+          <details open>
+            <summary>Quem pode alugar um patinete? <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <p>Qualquer pessoa maior de 18 anos com documento válido e um meio de pagamento cadastrado no aplicativo.</p>
+          </details>
+          <details>
+            <summary>Onde posso andar em Brasília? <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <p>Na área de operação indicada no app: Plano Piloto (Asa Sul, Asa Norte e Esplanada), Parque da Cidade e Lago Sul. Priorize ciclovias e ciclofaixas, e respeite os pedestres nas calçadas.</p>
+          </details>
+          <details>
+            <summary>Posso deixar o patinete em qualquer lugar? <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <p>Não. A viagem deve terminar em uma área permitida indicada pelo mapa. Evite bloquear calçadas, rampas e entradas.</p>
+          </details>
+          <details>
+            <summary>O que acontece se eu tiver um problema? <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <p>Abra a seção Ajuda no aplicativo. Nosso suporte funciona 24 horas para problemas de cobrança, segurança ou equipamento.</p>
+          </details>
+          <details>
+            <summary>Como funciona a cobrança? <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <p>O valor de desbloqueio e o tempo de uso são calculados automaticamente ao encerrar a viagem.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 9. DOWNLOAD DO APP: QR Code + lojas ===== -->
+    <section class="download" id="baixar">
+      <div class="container download__box">
+        <canvas class="download__canvas" id="cenaRede" aria-hidden="true"></canvas>
+
+        <div class="download__copy">
+          <p class="eyebrow"><span aria-hidden="true"></span> Pronto para sair?</p>
+          <h2>Baixe o app e <em>desbloqueie.</em></h2>
+          <p class="download__lead">Escaneie o QR Code com a câmera do celular ou baixe direto na sua loja de aplicativos.</p>
+
+          <!--
+            LOJAS: os links abaixo são EXEMPLOS. Troque pelos endereços reais do app quando ele for publicado.
+            Para usar os selos oficiais, baixe-os nos kits de marca da Apple e do Google e substitua o conteúdo
+            de cada <a class="store"> por um <img> com o selo (veja o README).
+          -->
+          <div class="stores">
+            <a class="store" data-loja="ios" href="https://apps.apple.com/br/app/bsb-jet/id0000000000" target="_blank" rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+              <span><small>Baixar na</small><strong>App Store</strong></span>
+            </a>
+            <a class="store" data-loja="android" href="https://play.google.com/store/apps/details?id=br.com.bsbjet" target="_blank" rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+              <span><small>Disponível no</small><strong>Google Play</strong></span>
+            </a>
+          </div>
+
+          <ul class="perks">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Download gratuito</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Desbloqueio por QR Code</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Suporte 24h no app</li>
+          </ul>
+        </div>
+
+        <div class="stage">
+          <!-- Celular desenhado em HTML/CSS com a tela do app (a linha amarela "escaneia" o QR do patinete) -->
+          <div class="phone" aria-hidden="true">
+            <span class="phone__notch"></span>
+            <div class="phone__screen">
+              <p class="app__title">Escaneie o QR Code<small>no guidão do patinete</small></p>
+              <div class="viewfinder">
+                <i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>
+                <svg class="icon viewfinder__qr"><use href="#i-qr"/></svg>
+                <span class="scanline"></span>
+              </div>
+              <div class="app__sheet">
+                <div><b>BSB-2047</b><small>Bateria 86% · a 200 m</small></div>
+                <span class="app__btn">Desbloquear</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- QR Code real: gerado por tools/gerar-qr.py e salvo em assets/qr-app.svg -->
+          <div class="qr">
+            <div class="qr__img">
+              <img src="assets/qr-app.svg" width="29" height="29" alt="QR Code para baixar o app BSB JET">
+              <span class="qr__logo"><svg aria-hidden="true"><use href="#i-logo"/></svg></span>
+            </div>
+            <strong>Aponte a câmera</strong>
+            <small>e toque no link que aparecer</small>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Rodapé ===== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a class="brand" href="#inicio"><svg class="brand__mark" aria-hidden="true"><use href="#i-logo"/></svg> BSB <b>JET</b></a>
+      <span>Patinetes elétricos para a capital mais viva do Brasil.</span>
+      <nav class="footer__links" aria-label="Rodapé">
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#seguranca">Segurança</a>
+        <a href="#baixar">Baixar app</a>
+      </nav>
+      <p class="footer__legal">© 2026 BSB JET · Brasília, DF. Estações, preços e números deste site são exemplos de demonstração.</p>
+    </div>
+  </footer>
+
+  <!-- ===== Janelas (modais) com <dialog> nativo ===== -->
+  <dialog class="modal" id="modalComoAlugar" aria-labelledby="tituloComoAlugar">
+    <div class="modal__head">
+      <h2 id="tituloComoAlugar">Como alugar em 1 minuto</h2>
+      <button class="modal__close" type="button" data-fechar aria-label="Fechar"><svg class="icon icon--lg" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <ol class="modal__steps">
+      <li><b>Abra o mapa</b><span>Veja os patinetes disponíveis perto de você.</span></li>
+      <li><b>Escaneie o QR Code</b><span>O código fica no guidão de cada patinete.</span></li>
+      <li><b>Confira antes de sair</b><span>Teste freio, acelerador e bateria.</span></li>
+      <li><b>Finalize com cuidado</b><span>Estacione na área indicada pelo aplicativo.</span></li>
+    </ol>
+    <div class="modal__foot">
+      <a class="btn btn--accent" href="#baixar" data-fechar>Baixar o aplicativo <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+    </div>
+  </dialog>
+
+  <dialog class="modal" id="modalRegras" aria-labelledby="tituloRegras">
+    <div class="modal__head">
+      <h2 id="tituloRegras">Checklist de segurança</h2>
+      <button class="modal__close" type="button" data-fechar aria-label="Fechar"><svg class="icon icon--lg" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="modal__checks" id="checklist">
+      <label><input type="checkbox"> Estou usando capacete.</label>
+      <label><input type="checkbox"> Vou respeitar pedestres e ciclovias.</label>
+      <label><input type="checkbox"> Não vou transportar outra pessoa.</label>
+      <label><input type="checkbox"> Vou manter o celular guardado.</label>
+      <label><input type="checkbox"> Vou estacionar apenas em local permitido.</label>
+    </div>
+    <div class="modal__foot modal__foot--split">
+      <span class="modal__progress" id="progresso" aria-live="polite">0 de 5 confirmados</span>
+      <button class="btn btn--accent" type="button" id="btnEntendi" data-fechar disabled>Entendi, vamos andar</button>
+    </div>
+  </dialog>
+
+  <script src="fundos.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
